@@ -18,9 +18,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: 'npm'
 
       - name: Install Project Packages
-        run: npm install
+        run: npm ci
 
       - name: Run Linter (ESLint)
         run: npm run lint
@@ -28,13 +29,17 @@ jobs:
       - name: Run All Tests
         run: npm test
         env:
+          NODE_ENV: test
           ACCESS_TOKEN_SECRET: dummy-access-secret-for-testing
           ACCESS_TOKEN_EXPIRY: 1d
           REFRESH_TOKEN_SECRET: dummy-refresh-secret-for-testing
           REFRESH_TOKEN_EXPIRY: 10d
           PORT: 3000
           CORS_ORIGIN: "*"
-          MONGODB_URI: mongodb://127.0.0.1:27017/videomate_test
+          DATABASE_URI: mongodb://127.0.0.1:27017/videomate_test
           CLOUDINARY_CLOUD_NAME: dummy-cloud
           CLOUDINARY_API_KEY: dummy-key
           CLOUDINARY_API_SECRET: dummy-secret
+
+      - name: Test Docker Build
+        run: docker build -t videomate-backend .
