@@ -40,10 +40,24 @@ app.use(express.urlencoded({extended: true, limit: '20kb'}))
 app.use(cookieParser())
 app.use(generalLimiter)
 
-app.use("/api/v1/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
-  customCss: ".swagger-ui.topbar { display: none }",
-  customSiteTitle: "VideoMate API Docs",
-}));
+// app.use("/api/v1/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+//   customCss: ".swagger-ui.topbar { display: none }",
+//   customSiteTitle: "VideoMate API Docs",
+// }));
+const CDN = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14";
+
+app.use(
+  "/api/v1/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    customSiteTitle: "VideoMate API Docs",
+    customCssUrl: `${CDN}/swagger-ui.css`,
+    customJs: [
+      `${CDN}/swagger-ui-bundle.js`,
+      `${CDN}/swagger-ui-standalone-preset.js`,
+    ],
+  })
+);
 
 app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/users", userRouter);
