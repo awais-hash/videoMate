@@ -16,6 +16,21 @@ import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./config/swagger.config.js";
 
 
+// for vercel
+import connectDB from "./db/index.js";
+
+let dbPromise;
+
+app.use(async (req, res, next) => {
+  try {
+    dbPromise ??= connectDB();
+    await dbPromise;
+    next();
+  } catch (error) {
+    dbPromise = undefined;
+    next(error);
+  }
+});
 
 const app = express()
 app.set("trust proxy", 1);
