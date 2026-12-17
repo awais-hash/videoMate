@@ -18,7 +18,7 @@ import swaggerSpec from "./config/swagger.config.js";
 
 // for vercel
 import connectDB from "./db/index.js";
-
+const app = express()
 let dbPromise;
 
 app.use(async (req, res, next) => {
@@ -32,7 +32,7 @@ app.use(async (req, res, next) => {
   }
 });
 
-const app = express()
+
 app.set("trust proxy", 1);
 app.use(cors(corsOptions));
 app.use(express.json({limit: '20kb'}))
