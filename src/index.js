@@ -11,4 +11,5 @@ connectDB().then(()=>{
     })
 }).catch((error)=>{
 console.log("Server is not running on port",error)
+throw error;
 })
