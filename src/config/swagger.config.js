@@ -9,7 +9,7 @@ const options = {
       description: "A complete YouTube clone backend API built with Node.js, Express, and MongoDB",
     },
 servers: [
-  { url: "/" }
+  { url: "/api/v1" }
 ],
     components: {
       securitySchemes: {
