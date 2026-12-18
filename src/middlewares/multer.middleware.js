@@ -2,9 +2,13 @@ import multer from "multer";
 import path from "path";
 
 // 1. Storage Configuration
+// const storage = multer.diskStorage({
+//   destination: function (req, file, cb) {
+//     cb(null, "./public/temp");
+//   },
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "./public/temp");
+    cb(null, os.tmpdir());  // yeah vercel k liye change kia
   },
   filename: function (req, file, cb) {
     // Unique naming to prevent file overwrites
