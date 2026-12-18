@@ -8,12 +8,9 @@ const options = {
       version: "1.0.0",
       description: "A complete YouTube clone backend API built with Node.js, Express, and MongoDB",
     },
-    servers: [
-      {
-        url: 'https://videomate-production-5dc0.up.railway.app/api/v1',
-        description: 'Production server'
-      },
-    ],
+servers: [
+  { url: "/" }
+],
     components: {
       securitySchemes: {
         bearerAuth: {
