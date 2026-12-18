@@ -1,6 +1,9 @@
 import ApiError from "../utils/ApiError.js";
+import { removeTempFiles } from "./multer.middleware.js";
+
 
 const errorHandler = (err, req, res, next) => {
+  removeTempFiles(req);
   try {
     console.error("ErrorHandler received:", err);
 
